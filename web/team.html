@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের টিম - কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e53935;
+            --primary-dark: #c62828;
+            --secondary: #2e7d32;
+            --accent: #ff5252;
+            --text: #333333;
+            --text-light: #666666;
+            --background: #f8f9fa;
+            --white: #ffffff;
+            --border: #e0e0e0;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --error: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+            background: rgba(229, 57, 53, 0.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Team Section */
+        .team-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--primary);
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .team-role {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .team-contact {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .team-contact a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .team-contact a:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Add Team Member Form */
+        .form-container {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+        }
+
+        .form-container h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaaaaa;
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--text);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--error);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="https://i.postimg.cc/SNcjZyWf/logo.png" alt="কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন">
+                    <div class="logo-text">
+                        <h1>কালীপুর তারুণ্যের শক্তি</h1>
+                        <p>রক্তদান জীবনদান</p>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">হোম</a>
+                    <a href="donors.html">রক্তদাতা</a>
+                    <a href="register.html">নিবন্ধন</a>
+                    <a href="about.html">আমাদের সম্পর্কে</a>
+                    <a href="team.html" class="active">আমাদের টিম</a>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>আমাদের টিম</h1>
+            <p>যারা নিঃস্বার্থভাবে কাজ করে যাচ্ছেন মানবতার সেবায়</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Add Team Member Form -->
+        <div class="form-container">
+            <h2><i class="fas fa-user-plus"></i> টিম মেম্বার যোগ করুন</h2>
+            <form id="teamForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">পূর্ণ নাম *</label>
+                        <input type="text" id="name" name="name" placeholder="সদস্যের পূর্ণ নাম" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="role">ভূমিকা *</label>
+                        <select id="role" name="role" required>
+                            <option value="">-- নির্বাচন করুন --</option>
+                            <option value="সভাপতি">সভাপতি</option>
+                            <option value="সাধারণ সম্পাদক">সাধারণ সম্পাদক</option>
+                            <option value="সাংগঠনিক সম্পাদক">সাংগঠনিক সম্পাদক</option>
+                            <option value="কোষাধ্যক্ষ">কোষাধ্যক্ষ</option>
+                            <option value="সদস্য">সদস্য</option>
+                            <option value="স্বেচ্ছাসেবক">স্বেচ্ছাসেবক</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">মোবাইল নম্বর</label>
+                        <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">ইমেইল</label>
+                        <input type="email" id="email" name="email" placeholder="ইমেইল ঠিকানা">
+                    </div>
+                    <div class="form-group">
+                        <label for="facebook">ফেসবুক প্রোফাইল</label>
+                        <input type="url" id="facebook" name="facebook" placeholder="ফেসবুক লিংক">
+                    </div>
+                    <div class="form-group">
+                        <label for="joinDate">যোগদানের তারিখ</label>
+                        <input type="date" id="joinDate" name="joinDate">
+                    </div>
+                    <div class="form-group full">
+                        <label for="bio">সংক্ষিপ্ত পরিচয়</label>
+                        <textarea id="bio" name="bio" rows="3" placeholder="সদস্য সম্পর্কে সংক্ষিপ্ত তথ্য"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="clearBtn" class="btn btn-secondary">ফর্ম পরিষ্কার</button>
+                    <button type="submit" class="btn btn-primary">সদস্য যোগ করুন</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Team Members -->
+        <div class="team-section">
+            <div class="section-title">
+                <h2>আমাদের টিম সদস্যগণ</h2>
+                <p>যাদের অক্লান্ত পরিশ্রমে আমাদের এই সংগঠন এগিয়ে যাচ্ছে</p>
+            </div>
+            <div id="teamList" class="team-grid">
+                <!-- Team members will be loaded here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>কালীপুর তারুণ্যের শক্তি</h4>
+                    <p>রক্তদান জীবনদান। আমরা মানবতার সেবায় নিবেদিত একটি সামাজিক সংগঠন।</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>দরকারি লিংক</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">হোম</a></li>
+                        <li><a href="donors.html">রক্তদাতা খুঁজুন</a></li>
+                        <li><a href="register.html">রক্তদাতা নিবন্ধন</a></li>
+                        <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>রক্তদান সম্পর্কিত</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">রক্তদানের নিয়ম</a></li>
+                        <li><a href="#">রক্তদানের উপকারিতা</a></li>
+                        <li><a href="#">রক্তের গ্রুপ সম্পর্কে</a></li>
+                        <li><a href="#">জরুরি রক্ত প্রয়োজন</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>যোগাযোগ</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> গ্রামঃ কালীপুর,ডাঘগরঃ মনিপুর, থানাঃ হোমনা, জেলাঃ কুমিল্লা, বাংলাদেশ</li>
+                        <li><i class="fas fa-phone"></i> +৮৮০ 1874227906</li>
+                        <li><i class="fas fa-envelope"></i> contact@kalipur.org</li>
+                        <li><i class="fas fa-clock"></i> শনিবার - বৃহস্পতিবার: ৯:০০ - ১৮:০০</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; ২০২৩ কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন। সকল স্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">সদস্য সফলভাবে যোগ করা হয়েছে!</span>
+    </div>
+
+    <script type="module">
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCgL-SkZintoVOjHg8CnqFPO4XzXMCCTM8",
+            authDomain: "blood-donation-ce12c.firebaseapp.com",
+            projectId: "blood-donation-ce12c",
+            storageBucket: "blood-donation-ce12c.firebasestorage.app",
+            messagingSenderId: "941177364833",
+            appId: "1:941177364833:web:24badcaa09ac9a0bab6520"
+        };
+
+        // Firebase App initialization
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js';
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            serverTimestamp, 
+            query, 
+            orderBy, 
+            onSnapshot
+        } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // DOM Elements
+        const teamForm = document.getElementById('teamForm');
+        const teamList = document.getElementById('teamList');
+        const clearBtn = document.getElementById('clearBtn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // Mobile menu toggle
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            toast.className = 'toast';
+            toast.classList.add(type, 'show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Form submission
+        teamForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(teamForm);
+            const data = {
+                name: formData.get('name').trim(),
+                role: formData.get('role'),
+                phone: formData.get('phone').trim() || null,
+                email: formData.get('email').trim() || null,
+                facebook: formData.get('facebook').trim() || null,
+                joinDate: formData.get('joinDate') || null,
+                bio: formData.get('bio').trim() || null,
+                createdAt: serverTimestamp()
+            };
+
+            // Validation
+            if (!data.name || !data.role) {
+                showToast('নাম এবং ভূমিকা অবশ্যই পূরণ করতে হবে।', 'error');
+                return;
+            }
+
+            try {
+                // Add team member to Firestore
+                await addDoc(collection(db, 'teamMembers'), data);
+                teamForm.reset();
+                showToast('সদস্য সফলভাবে যোগ করা হয়েছে!');
+            } catch (error) {
+                console.error('Error adding team member: ', error);
+                showToast('দুঃখিত, সদস্য যোগ করতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।', 'error');
+            }
+        });
+
+        // Clear form
+        clearBtn.addEventListener('click', () => {
+            if (confirm('আপনি কি নিশ্চিত যে আপনি ফর্মটি পরিষ্কার করতে চান?')) {
+                teamForm.reset();
+            }
+        });
+
+        // Fetch and display team members in real-time
+        const teamQuery = query(collection(db, 'teamMembers'), orderBy('createdAt', 'desc'));
+        
+        onSnapshot(teamQuery, (snapshot) => {
+            const teamMembers = [];
+            snapshot.forEach((doc) => {
+                const memberData = doc.data();
+                teamMembers.push({ 
+                    id: doc.id, 
+                    ...memberData,
+                    joinDate: memberData.joinDate || null
+                });
+            });
+            
+            renderTeamMembers(teamMembers);
+        });
+
+        // Render team members to the UI
+        function renderTeamMembers(members) {
+            teamList.innerHTML = '';
+            
+            if (members.length === 0) {
+                teamList.innerHTML = `
+                    <div class="no-members" style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-light);">
+                        <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>কোনো টিম সদস্য পাওয়া যায়নি।</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Render each team member
+            members.forEach(member => {
+                const teamCard = document.createElement('div');
+                teamCard.className = 'team-card';
+                
+                // Generate a placeholder image based on name
+                const placeholderImage = `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=e53935&color=fff&size=120`;
+                
+                teamCard.innerHTML = `
+                    <img src="${placeholderImage}" alt="${escapeHtml(member.name)}" class="team-img">
+                    <div class="team-name">${escapeHtml(member.name)}</div>
+                    <div class="team-role">${escapeHtml(member.role)}</div>
+                    <div class="team-bio">${member.bio ? escapeHtml(member.bio) : 'কালীপুর তারুণ্যের শক্তি ফাউন্ডেশনের একজন নিবেদিত সদস্য'}</div>
+                    <div class="team-contact">
+                        ${member.phone ? `<a href="tel:${escapeHtml(member.phone)}"><i class="fas fa-phone"></i></a>` : ''}
+                        ${member.email ? `<a href="mailto:${escapeHtml(member.email)}"><i class="fas fa-envelope"></i></a>` : ''}
+                        ${member.facebook ? `<a href="${escapeHtml(member.facebook)}" target="_blank"><i class="fab fa-facebook-f"></i></a>` : ''}
+                    </div>
+                `;
+                
+                teamList.appendChild(teamCard);
+            });
+        }
+
+        // Utility function to escape HTML
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Set maximum date to today for joinDate
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('joinDate').max = today;
+    </script>
+</body>
+</html>

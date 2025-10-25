@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রক্তদাতা - কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Same CSS as index.html, adding donor-specific styles */
+        
+        :root {
+            --primary: #e53935;
+            --primary-dark: #c62828;
+            --secondary: #2e7d32;
+            --accent: #ff5252;
+            --text: #333333;
+            --text-light: #666666;
+            --background: #f8f9fa;
+            --white: #ffffff;
+            --border: #e0e0e0;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --error: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles - Same as index.html */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+            background: rgba(229, 57, 53, 0.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Search and Filter */
+        .search-section {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .search-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .search-box input {
+            padding-left: 45px;
+        }
+
+        select {
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        /* Donor Grid */
+        .donor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .donor-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .donor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .donor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .donor-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        .blood-group {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .donor-details {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .donor-details div {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .donor-contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-btn {
+            background: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #1b5e20;
+        }
+
+        .availability {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: #e8f5e9;
+            color: var(--secondary);
+        }
+
+        .availability.not-available {
+            background: #ffebee;
+            color: var(--error);
+        }
+
+        /* Stats */
+        .stats-container {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background: #f5f5f5;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Footer - Same as index.html */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaaaaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .search-container {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .donor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="https://i.postimg.cc/SNcjZyWf/logo.png" alt="কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন">
+                    <div class="logo-text">
+                        <h1>কালীপুর তারুণ্যের শক্তি</h1>
+                        <p>রক্তদান জীবনদান</p>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">হোম</a>
+                    <a href="donors.html" class="active">রক্তদাতা</a>
+                    <a href="register.html">নিবন্ধন</a>
+                    <a href="about.html">আমাদের সম্পর্কে</a>
+                    <a href="team.html">আমাদের টিম</a>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>রক্তদাতাদের তালিকা</h1>
+            <p>জরুরি প্রয়োজনে উপলব্ধ রক্তদাতাদের সাথে যোগাযোগ করুন</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalDonors">১২৫</div>
+                    <div class="stat-label">মোট রক্তদাতা</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="availableDonors">৮৯</div>
+                    <div class="stat-label">উপলব্ধ রক্তদাতা</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="emergencyRequests">২৩</div>
+                    <div class="stat-label">জরুরি অনুরোধ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="livesSaved">৩৫০+</div>
+                    <div class="stat-label">বাঁচানো জীবন</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="নাম, এলাকা বা রক্তের গ্রুপ খুঁজুন...">
+                </div>
+                <select id="filterGroup">
+                    <option value="">সব রক্তের গ্রুপ</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+                <select id="filterAvailability">
+                    <option value="">সব লভ্যতা</option>
+                    <option value="available">উপলব্ধ</option>
+                    <option value="not_now">এখন নেই</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Donor List -->
+        <div id="donorList" class="donor-grid">
+            <!-- Donors will be loaded here dynamically -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>কালীপুর তারুণ্যের শক্তি</h4>
+                    <p>রক্তদান জীবনদান। আমরা মানবতার সেবায় নিবেদিত একটি সামাজিক সংগঠন।</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>দরকারি লিংক</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">হোম</a></li>
+                        <li><a href="donors.html">রক্তদাতা খুঁজুন</a></li>
+                        <li><a href="register.html">রক্তদাতা নিবন্ধন</a></li>
+                        <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>রক্তদান সম্পর্কিত</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">রক্তদানের নিয়ম</a></li>
+                        <li><a href="#">রক্তদানের উপকারিতা</a></li>
+                        <li><a href="#">রক্তের গ্রুপ সম্পর্কে</a></li>
+                        <li><a href="#">জরুরি রক্ত প্রয়োজন</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>যোগাযোগ</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> গ্রামঃ কালীপুর,ডাঘগরঃ মনিপুর, থানাঃ হোমনা, জেলাঃ কুমিল্লা, বাংলাদেশ</li>
+                        <li><i class="fas fa-phone"></i> +৮৮০ 1712-345678</li>
+                        <li><i class="fas fa-envelope"></i> contact@kalipur.org</li>
+                        <li><i class="fas fa-clock"></i> শনিবার - বৃহস্পতিবার: ৯:০০ - ১৮:০০</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; ২০২৩ কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন। সকল স্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCgL-SkZintoVOjHg8CnqFPO4XzXMCCTM8",
+            authDomain: "blood-donation-ce12c.firebaseapp.com",
+            projectId: "blood-donation-ce12c",
+            storageBucket: "blood-donation-ce12c.firebasestorage.app",
+            messagingSenderId: "941177364833",
+            appId: "1:941177364833:web:24badcaa09ac9a0bab6520"
+        };
+
+        // Firebase App initialization
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js';
+        import { 
+            getFirestore, 
+            collection, 
+            serverTimestamp, 
+            query, 
+            orderBy, 
+            onSnapshot
+        } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // DOM Elements
+        const donorList = document.getElementById('donorList');
+        const searchInput = document.getElementById('searchInput');
+        const filterGroup = document.getElementById('filterGroup');
+        const filterAvailability = document.getElementById('filterAvailability');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        // Global variables
+        let allDonors = [];
+
+        // Mobile menu toggle
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Fetch and display donors in real-time
+        const donorsQuery = query(collection(db, 'bloodDonors'), orderBy('createdAt', 'desc'));
+        
+        onSnapshot(donorsQuery, (snapshot) => {
+            allDonors = [];
+            snapshot.forEach((doc) => {
+                const donorData = doc.data();
+                allDonors.push({ 
+                    id: doc.id, 
+                    ...donorData,
+                    availableDate: donorData.availableDate || null
+                });
+            });
+            
+            renderDonors();
+            updateStats();
+        });
+
+        // Render donors to the UI
+        function renderDonors() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const selectedGroup = filterGroup.value;
+            const selectedAvailability = filterAvailability.value;
+            
+            // Filter donors based on search and filter
+            const filteredDonors = allDonors.filter(donor => {
+                const matchesSearch = !searchTerm || 
+                    donor.name.toLowerCase().includes(searchTerm) ||
+                    donor.location.toLowerCase().includes(searchTerm) ||
+                    donor.bloodGroup.toLowerCase().includes(searchTerm);
+                
+                const matchesGroup = !selectedGroup || donor.bloodGroup === selectedGroup;
+                const matchesAvailability = !selectedAvailability || donor.availability === selectedAvailability;
+                
+                return matchesSearch && matchesGroup && matchesAvailability;
+            });
+            
+            // Update donor count
+            document.getElementById('totalDonors').textContent = filteredDonors.length;
+            
+            // Clear donor list
+            donorList.innerHTML = '';
+            
+            if (filteredDonors.length === 0) {
+                donorList.innerHTML = `
+                    <div class="no-donors" style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-light);">
+                        <i class="fas fa-user-slash" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>কোনো রক্তদাতা পাওয়া যায়নি।</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Render each donor
+            filteredDonors.forEach(donor => {
+                const donorCard = document.createElement('div');
+                donorCard.className = 'donor-card';
+                
+                donorCard.innerHTML = `
+                    <div class="donor-header">
+                        <div class="donor-name">${escapeHtml(donor.name)}</div>
+                        <div class="blood-group">${escapeHtml(donor.bloodGroup)}</div>
+                    </div>
+                    <div class="donor-details">
+                        <div><i class="fas fa-map-marker-alt"></i> ${escapeHtml(donor.location)}</div>
+                        ${donor.availableDate ? `<div><i class="fas fa-calendar-alt"></i> ${escapeHtml(donor.availableDate)}</div>` : ''}
+                        ${donor.note ? `<div><i class="fas fa-sticky-note"></i> ${escapeHtml(donor.note)}</div>` : ''}
+                    </div>
+                    <div class="donor-contact">
+                        <a href="tel:${escapeHtml(donor.phone)}" class="contact-btn">
+                            <i class="fas fa-phone"></i> কল করুন
+                        </a>
+                        <span class="availability ${donor.availability === 'available' ? '' : 'not-available'}">
+                            ${donor.availability === 'available' ? 'উপলব্ধ' : 'অনুপলব্ধ'}
+                        </span>
+                    </div>
+                `;
+                
+                donorList.appendChild(donorCard);
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalDonors').textContent = allDonors.length;
+            
+            const availableCount = allDonors.filter(donor => donor.availability === 'available').length;
+            document.getElementById('availableDonors').textContent = availableCount;
+            
+            // These would come from another collection in a real app
+            document.getElementById('emergencyRequests').textContent = Math.floor(allDonors.length * 0.3);
+            document.getElementById('livesSaved').textContent = Math.floor(allDonors.length * 3);
+        }
+
+        // Search and filter functionality
+        searchInput.addEventListener('input', renderDonors);
+        filterGroup.addEventListener('change', renderDonors);
+        filterAvailability.addEventListener('change', renderDonors);
+
+        // Utility function to escape HTML
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের সম্পর্কে - কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e53935;
+            --primary-dark: #c62828;
+            --secondary: #2e7d32;
+            --accent: #ff5252;
+            --text: #333333;
+            --text-light: #666666;
+            --background: #f8f9fa;
+            --white: #ffffff;
+            --border: #e0e0e0;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --error: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+            background: rgba(229, 57, 53, 0.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* About Content */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .about-text {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .about-text h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .about-image {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Mission Vision */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .mission, .vision {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .mission h3, .vision h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Values */
+        .values {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+        }
+
+        .values h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: #f5f5f5;
+            transition: transform 0.3s;
+        }
+
+        .value-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaaaaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="https://i.postimg.cc/SNcjZyWf/logo.png" alt="কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন">
+                    <div class="logo-text">
+                        <h1>কালীপুর তারুণ্যের শক্তি</h1>
+                        <p>রক্তদান জীবনদান</p>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">হোম</a>
+                    <a href="donors.html">রক্তদাতা</a>
+                    <a href="register.html">নিবন্ধন</a>
+                    <a href="about.html" class="active">আমাদের সম্পর্কে</a>
+                    <a href="team.html">আমাদের টিম</a>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>আমাদের সম্পর্কে</h1>
+            <p>কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন - রক্তদান জীবনদান</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- About Content -->
+        <div class="about-content">
+            <div class="about-text">
+                <h2><i class="fas fa-history"></i> আমাদের ইতিহাস</h2>
+                <p>কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন ২০১০ সালে প্রতিষ্ঠিত হয়। শুরুতে মাত্র ১০ জন স্বেচ্ছাসেবক নিয়ে যাত্রা শুরু করা এই সংগঠনটি আজ বাংলাদেশের অন্যতম বৃহৎ রক্তসেবা সংগঠনে পরিণত হয়েছে।</p>
+                <p>আমাদের মূল লক্ষ্য ছিল সমাজের সুবিধাবঞ্চিত মানুষদের কাছে রক্তের প্রয়োজন মেটানো। সময়ের সাথে সাথে আমরা আমাদের কার্যক্রম সম্প্রসারণ করেছি এবং বর্তমানে আমরা সারাদেশে রক্তদান শিবির, রক্তসংগ্রহ কার্যক্রম এবং রক্তদাতা নেটওয়ার্ক তৈরি করেছি।</p>
+                <p>আমরা বিশ্বাস করি যে রক্তদান হল মানবতার সর্বোচ্চ সেবা। প্রতিটি রক্তদান একটি জীবন বাঁচাতে পারে। আমাদের এই বিশ্বাস নিয়েই আমরা কাজ করে যাচ্ছি।</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন">
+            </div>
+        </div>
+
+        <!-- Mission and Vision -->
+        <div class="mission-vision">
+            <div class="mission">
+                <h3><i class="fas fa-bullseye"></i> আমাদের মিশন</h3>
+                <p>সকলের জন্য নিরাপদ ও সময়মতো রক্তের সরবরাহ নিশ্চিত করা এবং রক্তদানকে একটি সামাজিক দায়িত্ব হিসেবে প্রতিষ্ঠিত করা। আমরা চাই প্রতিটি প্রয়োজনে রক্ত পাওয়া যাক এবং কেউ রক্তের অভাবে প্রাণ না হারান।</p>
+            </div>
+            <div class="vision">
+                <h3><i class="fas fa-eye"></i> আমাদের ভিশন</h3>
+                <p>রক্তদানের মাধ্যমে একটি সুস্থ ও স্বাস্থ্যবান জাতি গঠন করা। আমরা চাই বাংলাদেশের প্রতিটি জেলায় আমাদের রক্তদাতা নেটওয়ার্ক থাকবে এবং জরুরি প্রয়োজনে ৩০ মিনিটের মধ্যে রক্তের ব্যবস্থা করা সম্ভব হবে।</p>
+            </div>
+        </div>
+
+        <!-- Our Values -->
+        <div class="values">
+            <h2>আমাদের মূল্যবোধ</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>সেবা</h3>
+                    <p>মানবসেবাই আমাদের প্রধান উদ্দেশ্য। আমরা বিশ্বাস করি সেবার মাধ্যমেই সমাজ পরিবর্তন সম্ভব।</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>একতা</h3>
+                    <p>একতাই আমাদের শক্তি। আমরা দলগতভাবে কাজ করি এবং সম্মিলিত প্রচেষ্টায় সাফল্য অর্জন করি।</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>নির্ভরযোগ্যতা</h3>
+                    <p>আমরা আমাদের প্রতিশ্রুতিতে অটল থাকি এবং রক্তদাতা ও গ্রহীতাদের মধ্যে বিশ্বাসের সম্পর্ক গড়ে তুলি।</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>মানবতা</h3>
+                    <p>ধর্ম, বর্ণ, গোত্র নির্বিশেষে আমরা সকল মানুষের সেবায় নিয়োজিত। মানবতাই আমাদের পরিচয়।</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="about-text">
+            <h2><i class="fas fa-trophy"></i> আমাদের অর্জন</h2>
+            <p>গত ১৩ বছরে আমরা অনেক সাফল্য অর্জন করেছি:</p>
+            <ul style="padding-left: 20px; margin-top: 1rem;">
+                <li style="margin-bottom: 10px;">১২,০০০+ রক্তদান কার্যক্রম সম্পন্ন</li>
+                <li style="margin-bottom: 10px;">৩৫,০০০+ জীবন রক্ষা</li>
+                <li style="margin-bottom: 10px;">৩+ জেলায় আমাদের কার্যক্রম</li>
+                <li style="margin-bottom: 10px;">৩,০০০+ নিবন্ধিত রক্তদাতা</li>
+                <li style="margin-bottom: 10px;">জাতীয় রক্ত সেবা পুরস্কার ২০২৪</li>
+                <li>সেরা সামাজিক সংগঠন পুরস্কার ২০২৩</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>কালীপুর তারুণ্যের শক্তি</h4>
+                    <p>রক্তদান জীবনদান। আমরা মানবতার সেবায় নিবেদিত একটি সামাজিক সংগঠন।</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>দরকারি লিংক</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">হোম</a></li>
+                        <li><a href="donors.html">রক্তদাতা খুঁজুন</a></li>
+                        <li><a href="register.html">রক্তদাতা নিবন্ধন</a></li>
+                        <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>রক্তদান সম্পর্কিত</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">রক্তদানের নিয়ম</a></li>
+                        <li><a href="#">রক্তদানের উপকারিতা</a></li>
+                        <li><a href="#">রক্তের গ্রুপ সম্পর্কে</a></li>
+                        <li><a href="#">জরুরি রক্ত প্রয়োজন</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>যোগাযোগ</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> গ্রামঃ কালীপুর,ডাঘগরঃ মনিপুর, থানাঃ হোমনা, জেলাঃ কুমিল্লা, বাংলাদেশ</li>
+                        <li><i class="fas fa-phone"></i> +৮৮০ 1712-345678</li>
+                        <li><i class="fas fa-envelope"></i> contact@kalipur.org</li>
+                        <li><i class="fas fa-clock"></i> শনিবার - বৃহস্পতিবার: ৯:০০ - ১৮:০০</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; ২০২৩ কালীপুর তারুণ্যের শক্তি ফাউন্ডেশন। সকল স্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

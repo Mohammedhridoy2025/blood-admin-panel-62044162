@@ -5,7 +5,7 @@ class FindDonorsScreen extends StatefulWidget {
   const FindDonorsScreen({super.key});
 
   @override
-  _FindDonorsScreenState createState() => _FindDonorsScreenState();
+  State<FindDonorsScreen> createState() => _FindDonorsScreenState();
 }
 
 class _FindDonorsScreenState extends State<FindDonorsScreen> {
@@ -49,9 +49,12 @@ class _FindDonorsScreenState extends State<FindDonorsScreen> {
 
                 var filteredDocs = snapshot.data!.docs.where((doc) {
                   var data = doc.data() as Map<String, dynamic>;
-                  return data['name'].toLowerCase().contains(_searchQuery) || 
-                         data['bloodGroup'].toLowerCase().contains(_searchQuery) ||
-                         data['address'].toLowerCase().contains(_searchQuery);
+                  final name = data['name'] as String? ?? '';
+                  final bloodGroup = data['bloodGroup'] as String? ?? '';
+                  final address = data['address'] as String? ?? '';
+                  return name.toLowerCase().contains(_searchQuery) ||
+                      bloodGroup.toLowerCase().contains(_searchQuery) ||
+                      address.toLowerCase().contains(_searchQuery);
                 }).toList();
 
                 return ListView.builder(
@@ -66,8 +69,7 @@ class _FindDonorsScreenState extends State<FindDonorsScreen> {
                         ),
                         title: Text(data['name'] ?? 'নাম নেই'),
                         subtitle: Text(
-                          'রক্তের গ্রুপ: ${data['bloodGroup'] ?? 'N/A'} | ঠিকানা: ${data['address'] ?? 'N/A'}'
-                        ),
+                            'রক্তের গ্রুপ: ${data['bloodGroup'] ?? 'N/A'} | ঠিকানা: ${data['address'] ?? 'N/A'}'),
                         trailing: IconButton(
                           icon: const Icon(Icons.call, color: Colors.green),
                           onPressed: () {

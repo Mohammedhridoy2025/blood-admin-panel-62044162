@@ -6,7 +6,8 @@ class CreateBloodRequestScreen extends StatefulWidget {
   const CreateBloodRequestScreen({super.key});
 
   @override
-  _CreateBloodRequestScreenState createState() => _CreateBloodRequestScreenState();
+  State<CreateBloodRequestScreen> createState() =>
+      _CreateBloodRequestScreenState();
 }
 
 class _CreateBloodRequestScreenState extends State<CreateBloodRequestScreen> {
@@ -30,15 +31,21 @@ class _CreateBloodRequestScreenState extends State<CreateBloodRequestScreen> {
           'contactNumber': _contactNumberController.text,
           'timestamp': FieldValue.serverTimestamp(),
         });
-        context.pop();
+        if (mounted) {
+          context.pop();
+        }
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('আবেদন জমা দিতে সমস্যা হয়েছে: $e')),
-        );
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('আবেদন জমা দিতে সমস্যা হয়েছে: $e')),
+          );
+        }
       } finally {
-        setState(() {
-          _isLoading = false;
-        });
+        if (mounted) {
+          setState(() {
+            _isLoading = false;
+          });
+        }
       }
     }
   }

@@ -7,7 +7,7 @@ class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
   @override
-  _ProfileScreenState createState() => _ProfileScreenState();
+  State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
@@ -24,17 +24,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _loadUserData() async {
     _user = FirebaseAuth.instance.currentUser;
     if (_user != null) {
-      DocumentSnapshot userData = await FirebaseFirestore.instance.collection('donors').doc(_user!.uid).get();
-      setState(() {
-        _userData = userData.data() as Map<String, dynamic>?;
-        _isLoading = false;
-      });
+      DocumentSnapshot userData = await FirebaseFirestore.instance
+          .collection('donors')
+          .doc(_user!.uid)
+          .get();
+      if (mounted) {
+        setState(() {
+          _userData = userData.data() as Map<String, dynamic>?;
+          _isLoading = false;
+        });
+      }
     }
   }
 
   Future<void> _logout() async {
     await FirebaseAuth.instance.signOut();
-    context.go('/login');
+    if (mounted) {
+      context.go('/login');
+    }
   }
 
   @override
@@ -58,7 +65,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Center(
                       child: Text(
                         _userData!['name'] ?? 'নাম নেই',
-                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                            fontSize: 22, fontWeight: FontWeight.bold),
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -77,7 +85,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       title: const Text('ঠিকানা'),
                       subtitle: Text(_userData!['address'] ?? 'N/A'),
                     ),
-                     ListTile(
+                    ListTile(
                       leading: const Icon(Icons.email),
                       title: const Text('ইমেইল'),
                       subtitle: Text(_userData!['email'] ?? 'N/A'),
@@ -85,7 +93,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     const Divider(),
                     ListTile(
                       leading: const Icon(Icons.logout, color: Colors.red),
-                      title: const Text('লগ আউট', style: TextStyle(color: Colors.red)),
+                      title: const Text('লগ আউট',
+                          style: TextStyle(color: Colors.red)),
                       onTap: _logout,
                     ),
                   ],

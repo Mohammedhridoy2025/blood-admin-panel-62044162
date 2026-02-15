@@ -34,7 +34,7 @@ class BloodRequestsScreen extends StatelessWidget {
                     children: [
                       Text(
                         'জরুরি রক্তের প্রয়োজন: ${data['bloodGroup']}',
-                        style: Theme.of(context).textTheme.headline6,
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
                       Text('রোগী: ${data['patientName']}'),
@@ -57,8 +57,8 @@ class BloodRequestsScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.go('/create-request'),
-        child: const Icon(Icons.add),
         tooltip: 'নতুন রক্তের আবেদন করুন',
+        child: const Icon(Icons.add),
       ),
     );
   }

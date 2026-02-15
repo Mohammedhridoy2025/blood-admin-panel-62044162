@@ -17,11 +17,17 @@ A single Flutter codebase will be used to build both Android and iOS application
 
 ### Core Features:
 
+*   **Splash Screen:**
+    *   A new splash screen (`lib/screens/splash_screen.dart`) is created to improve the app's startup experience.
+    *   It displays the app's logo and name for 3 seconds before navigating to the home screen.
+    *   This addresses the "Too much work on its main thread" issue by providing a loading screen.
 *   **Home Screen:**
+    *   **New Design:** A visually appealing home screen with a gradient background, an inspiring quote, and well-designed buttons.
     *   Display a welcome message and a summary of activities.
     *   Prominently feature "রক্তদাতা হোন" (Become a Donor) and "জরুরি রক্ত প্রয়োজন?" (Emergency Blood Needed?) buttons.
     *   Show a list of recent blood requests.
 *   **Donor Registration:**
+    *   **New Screen:** A new, comprehensive registration screen (`lib/screens/registration_screen.dart`) has been created.
     *   A comprehensive form to collect donor information (Name, Blood Group, Contact, Location, etc.).
 *   **Find Donors:**
     *   A searchable and filterable list of registered blood donors.
@@ -69,20 +75,21 @@ A web-based admin panel for managing the entire platform.
 1.  **Setup Flutter Project:** Initialize the Flutter project and configure it for Android and iOS.
 2.  **Create `blueprint.md`:** Create and maintain this document.
 3.  **Add Dependencies:** Add `go_router`, `provider`, `firebase_core`, `cloud_firestore`, `firebase_auth`, etc.
-4.  **Implement UI:**
+4.  **Implement Splash Screen:** Create a custom splash screen to improve startup experience.
+5.  **Implement UI:**
     *   Create the main screens (Home, Registration, Donor List, etc.).
     *   Develop a consistent theme and style.
-5.  **Integrate Firebase:**
+6.  **Integrate Firebase:**
     *   Set up a Firebase project.
     *   Configure Firestore database rules.
     *   Implement user authentication.
-6.  **Develop Admin Panel:**
+7.  **Develop Admin Panel:**
     *   Create a separate web project for the admin panel.
     *   Connect it to the same Firebase backend.
-7.  **Testing:**
+8.  **Testing:**
     *   Write unit and widget tests for the Flutter app.
     *   Perform end-to-end testing of the entire system.
-8.  **Deployment:**
+9.  **Deployment:**
     *   Deploy the Flutter app to the Google Play Store and Apple App Store.
     *   Deploy the admin panel using Firebase Hosting.
 

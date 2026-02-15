@@ -1,4 +1,4 @@
-'''import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -9,12 +9,13 @@ import 'firebase_options.dart';
 
 // Screens
 import 'package:myapp/screens/home_screen.dart';
-import 'package:myapp/screens/donor_registration_screen.dart';
+import 'package:myapp/screens/registration_screen.dart';
 import 'package:myapp/screens/find_donors_screen.dart';
 import 'package:myapp/screens/blood_requests_screen.dart';
 import 'package:myapp/screens/profile_screen.dart';
 import 'package:myapp/screens/login_screen.dart';
 import 'package:myapp/screens/create_blood_request_screen.dart';
+import 'package:myapp/screens/splash_screen.dart';
 
 // Theme Provider
 import 'package:myapp/theme/theme_provider.dart';
@@ -23,7 +24,6 @@ import 'package:myapp/theme/theme_provider.dart';
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
-  print("Handling a background message: ${message.messageId}");
 }
 
 void main() async {
@@ -46,8 +46,12 @@ void main() async {
 }
 
 final _router = GoRouter(
-  initialLocation: '/login',
+  initialLocation: '/splash',
   routes: [
+     GoRoute(
+      path: '/splash',
+      builder: (context, state) => const SplashScreen(),
+    ),
     GoRoute(
       path: '/login',
       builder: (context, state) => const LoginScreen(),
@@ -58,7 +62,7 @@ final _router = GoRouter(
       routes: [
         GoRoute(
           path: 'register',
-          builder: (context, state) => const DonorRegistrationScreen(),
+          builder: (context, state) => const RegistrationScreen(),
         ),
         GoRoute(
           path: 'find-donors',
@@ -81,62 +85,8 @@ final _router = GoRouter(
   ],
 );
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  @override
-  void initState() {
-    super.initState();
-    _setupFirebaseMessaging();
-  }
-
-  void _setupFirebaseMessaging() async {
-    FirebaseMessaging messaging = FirebaseMessaging.instance;
-
-    // Request permission
-    NotificationSettings settings = await messaging.requestPermission(
-      alert: true,
-      announcement: false,
-      badge: true,
-      carPlay: false,
-      criticalAlert: false,
-      provisional: false,
-      sound: true,
-    );
-
-    print('User granted permission: ${settings.authorizationStatus}');
-
-    // Handle foreground messages
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print('Got a message whilst in the foreground!');
-      print('Message data: ${message.data}');
-
-      if (message.notification != null) {
-        print('Message also contained a notification: ${message.notification}');
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(message.notification!.title ?? 'New Message'),
-          ),
-        );
-      }
-    });
-
-    // Get the FCM token and save it to Firestore
-    // This should ideally be done after user login/registration
-    _getAndSaveToken();
-  }
-
-  void _getAndSaveToken() async {
-    String? token = await FirebaseMessaging.instance.getToken();
-    print("FCM Token: $token");
-    // We will save this token to the user's document in Firestore
-    // after they log in or register.
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -148,4 +98,3 @@ class _MyAppState extends State<MyApp> {
     );
   }
 }
-''
